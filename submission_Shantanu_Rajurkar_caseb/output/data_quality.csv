@@ -1,0 +1,16 @@
+dataset,issue,rows_or_amount,decision,reason
+ar_invoices,Exact duplicate source rows,20,Fix: retain one copy,Exact repeated invoice rows would double-count AR and sales.
+cash_receipts,Exact duplicate source rows,12,Fix: retain one copy,Exact repeated receipts would double-count cash.
+customer_master,Missing payment terms,8,Flag; use supplied invoice due dates for aging,"The source due date is available, but terms-based validation is unavailable for these customers."
+fx_rates,INR April rate is an inverse quote (73.828 rather than USD per INR),1,Fix: invert the outlier; retain raw source,The case requires local currency × USD-per-local-currency. Adjacent INR rates are approximately 0.012-0.014.
+fx_rates,Duplicate currency/month key with conflicting rates,1,Flag; retain first source rate,The FX key must be unique. March EUR has two different values; no unsupported averaging was applied.
+fx_rates,Missing BRL May 2026 rate,1,Flag; reject affected rows,No approved rate exists for conversion; do not interpolate or substitute another month.
+ar_invoices,Slash-formatted dates normalized as day/month/year; ISO dates preserved,554,Fix: parse into ISO date,Source is mixed-format; slash dates use day-first convention and date order is checked against payment terms in the reconciliation output.
+ar_invoices,Invalid dates,40,Reject,Cannot assign an invoice to a period or aging bucket without valid dates.
+ar_invoices,Rows rejected by validation,70,Reject and retain in rejects.csv,"Rows with invalid keys, sign/type, date, amount, or required FX cannot be safely included."
+cash_receipts,Receipts with blank applied_invoice_no (unapplied cash),24,Keep; report separately,"Per case instructions, unapplied cash is not netted against Open AR."
+cash_receipts,Applied receipt references absent from source invoices,6,Flag; exclude from invoice-level cash applications,These references do not exist in the raw invoice file; do not net against AR until reconciled.
+cash_receipts,Applied receipts refer to invoices rejected during validation,43,Flag; exclude from invoice-level cash applications,"The referenced invoice is present in raw data but lacks a valid date, amount, customer or FX conversion."
+cash_receipts,Applied receipts have customer or currency mismatch,26,Flag; exclude from invoice-level cash applications,Do not reduce an unrelated invoice; retain the receipt in the clean receipt table for reconciliation.
+cash_receipts,Rows rejected by validation,1,Reject and retain in rejects.csv,"Invalid dates, amounts, keys or required FX cannot be safely included."
+customer_master,Zero or negative credit limit,3,Flag; exclude from utilization and over-limit test,A zero/negative limit is not treated as a valid numeric ceiling without credit-owner confirmation.

@@ -1,2 +1,8 @@
-README.backup.md
+﻿README.backup.md
 Case_Study_B_AR_Collections_DSO 3.xlsx
+# Python and local Excel temporary files
+__pycache__/
+*.py[cod]
+~$*.xlsx
+# Generated email package (rebuild from the submission folder when needed)
+CaseB_Submission.zip

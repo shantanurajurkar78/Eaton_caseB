@@ -1,0 +1,14 @@
+{
+  "ar_invoices_in": 3450,
+  "ar_invoices_loaded": 3360,
+  "ar_invoices_rejected": 70,
+  "cash_receipts_in": 2700,
+  "cash_receipts_loaded": 2687,
+  "cash_receipts_rejected": 1,
+  "company_codes_in": 10,
+  "company_codes_loaded": 10,
+  "customer_master_in": 134,
+  "customer_master_loaded": 134,
+  "fx_rates_in": 72,
+  "fx_rates_loaded": 71
+}
